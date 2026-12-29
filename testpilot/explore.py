@@ -312,6 +312,18 @@ def _choose(
             add(best.case)
     for case in edges:
         add(case)
+    # A limit written inside a line, such as min(hours, 40), leaves no trace in the way taken. Show it anyway.
+    for p in supply.fn.params:
+        for n in [float(x) for x in p.near if is_number(x)][:3]:
+            at = [
+                (float(dict(t.case.args)[p.name]), t)
+                for t in ranked
+                if is_number(dict(t.case.args).get(p.name, ""))
+            ]
+            for low, high in ((n, n), (n + max(1, abs(n) * 0.05), float("inf"))):
+                found = next((t for v, t in at if low <= v <= high and t.outcome.how == "returned"), None)
+                if found and len(chosen) < KEEP:
+                    add(found.case)
     # One example proves little, so simple functions get a few that differ.
     shown = {o.value for _, o in chosen.values()}
     for t in ranked:

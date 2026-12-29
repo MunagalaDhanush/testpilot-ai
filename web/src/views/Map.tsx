@@ -1,14 +1,16 @@
 import type { ViewProps } from '../App.tsx';
 import { all, many } from '../lib/bench.ts';
+import { Start } from '../components/Start.tsx';
 import { Icon } from '../components/ui.tsx';
 
 /** Every function, most important first. */
-export function MapView({ bench, go }: ViewProps) {
+export function MapView({ bench, work, go }: ViewProps) {
   const { outline, explored, summary, doing } = bench, rows = outline?.functions ?? [], done = Object.values(explored).filter((e) => !e.problem), tried = done.reduce((n, e) => n + e.tried, 0), found = all(bench);
   const paths = [...new Set(rows.map((f) => f.path))];
   return <>
     <div className="lead-line"><p>{doing === 'explore' || doing === 'read' ? <>Running your code. {many(tried, 'call')} so far.</> : <>I ran your code <strong>{many(tried, 'time')}</strong>. {summary.waiting ? <><strong>{many(summary.waiting, 'result')}</strong> {summary.waiting === 1 ? 'needs' : 'need'} your judgment.</> : summary.bugs ? <>You found <strong>{many(summary.bugs, 'bug')}</strong>.</> : tried ? 'Every result is settled.' : 'Nothing could be run yet.'}</>}</p>
       {!doing && tried > 0 && (summary.waiting > 0 ? <button type="button" className="btn solid" onClick={() => go('questions')}>Answer the questions<Icon name="next" /></button> : <button type="button" className="btn solid" onClick={() => go('strength')}>Check the strength<Icon name="next" /></button>)}</div>
+    <Start bench={bench} work={work} go={go} />
     {outline?.errors.map((e) => <p key={e.path} className="alert"><Icon name="warn" /><span><strong>{e.path}</strong> {e.why}</span></p>)}
     {outline && !rows.length && !outline.errors.length && <section className="panel nothing"><h2>No functions to test</h2><p>TestPilot looks for functions and methods. This code has none, or they are all private.</p></section>}
     {rows.length > 0 && <div className="panel list-panel"><table className="functions"><caption className="hidden">Functions, the riskiest first</caption>

@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import type { Health } from '../lib/api.ts';
+import { AtWork, HowTo } from './Guide.tsx';
 import { ask } from '../lib/engine.ts';
 import { OWNER } from '../lib/owner.ts';
 import type { Help } from '../lib/types.ts';
 
-const TOPICS = [['faq', 'Questions and answers'], ['accuracy', 'Accuracy and limits'], ['privacy', 'Privacy'], ['terms', 'Terms'], ['notices', 'Open-source notices']] as const;
-const GROUPS: Record<string, string> = { start: 'Getting started', results: 'Reading the results', requests: 'Pull requests', privacy: 'Your code', ai: 'AI', limits: 'Limits' };
+const TOPICS = [['guide', 'How to use it'], ['work', 'At work'], ['faq', 'Questions and answers'], ['accuracy', 'Accuracy and limits'], ['privacy', 'Privacy'], ['terms', 'Terms'], ['notices', 'Open-source notices']] as const;
+const GROUPS: Record<string, string> = { start: 'Getting started', work: 'At work', results: 'Reading the results', requests: 'Pull requests', privacy: 'Your code', ai: 'AI', limits: 'Limits' };
 
-export function Info({ topic, onPage, health }: { topic: string; onPage(p: string): void; health: Health }) {
-  const now = TOPICS.find(([id]) => id === topic) ?? TOPICS[0];
-  return <div className="info"><nav aria-label="Help pages">{TOPICS.map(([id, name]) => <button key={id} type="button" aria-current={id === now[0] ? 'page' : undefined} onClick={() => onPage(id)}>{name}</button>)}</nav><article><h1>{now[1]}</h1>{now[0] === 'faq' ? <Faq /> : now[0] === 'accuracy' ? <Accuracy /> : now[0] === 'privacy' ? <Privacy health={health} /> : now[0] === 'terms' ? <Terms /> : <Notices />}</article></div>;
+export function Info({ topic, onPage, onSample, health }: { topic: string; onPage(p: string): void; onSample(id: string): void; health: Health }) {
+  const now = TOPICS.find(([id]) => id === topic) ?? TOPICS[2];
+  return <div className="info"><nav aria-label="Help pages">{TOPICS.map(([id, name]) => <button key={id} type="button" aria-current={id === now[0] ? 'page' : undefined} onClick={() => onPage(id)}>{name}</button>)}</nav><article><h1>{now[1]}</h1>{now[0] === 'guide' ? <HowTo onSample={onSample} /> : now[0] === 'work' ? <AtWork onSample={onSample} onPage={onPage} /> : now[0] === 'faq' ? <Faq /> : now[0] === 'accuracy' ? <Accuracy /> : now[0] === 'privacy' ? <Privacy health={health} /> : now[0] === 'terms' ? <Terms /> : <Notices />}</article></div>;
 }
 function Faq() {
   const [rows, setRows] = useState<Help | null>(null), [problem, setProblem] = useState('');
@@ -31,6 +32,7 @@ const Accuracy = () => <>
 const Privacy = ({ health }: { health: Health }) => <>
   <p>Last changed on {OWNER.updated}.</p>
   <h2>Your code stays in your browser</h2><p>Python is downloaded to your browser and runs there. Code that you paste, open or load from GitHub is not sent to our server. Your work is saved in this browser’s own storage, and deleting it on the home page removes it.</p>
+  <h2>When you share</h2><p>“Ask a colleague” and the report are made in your browser. They contain function names, values and results from your code, so check them before you send them to someone outside your company.</p>
   <h2>When you use GitHub</h2><p>Your browser asks GitHub for the files directly. GitHub sees that request like any other visit.</p>
   <h2>When you use AI</h2><p>{health.ai ? `The AI buttons, and open questions to the companion, send the function, code around it and its results to ${health.model}. ${health.free ? 'This site uses the free plan. Google may use what is sent to improve its products, and people may read it. Do not send confidential code.' : 'This site uses a paid plan, where Google does not use what is sent to improve its products.'}` : 'AI is switched off on this site, so nothing is sent.'} We do not store your questions or your code.</p>
   <h2>What our server notes</h2><p>To keep the AI available for everyone, the server counts requests per network address for ten minutes, in memory. Our host, Vercel, keeps its usual technical logs. There are no cookies, no ads and no tracking.</p>

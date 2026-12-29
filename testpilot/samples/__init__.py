@@ -1,4 +1,4 @@
-"""Three small made-up projects. Each has mistakes in it on purpose."""
+"""Small made-up projects. Each has mistakes in it on purpose."""
 
 from __future__ import annotations
 
@@ -21,6 +21,11 @@ SAMPLES: dict[str, dict[str, object]] = {
         "files": {"hotel/rates.py": "hotel_after.txt"},
         "before": {"hotel/rates.py": "hotel_before.txt"},
         "request": "Tidy up the rate code",
+    },
+    "office": {
+        "title": "Pay and invoices",
+        "about": "Overtime, late fees, approvals and commission, the everyday rules of a company.",
+        "files": {"office/pay.py": "office_pay.txt"},
     },
     "text": {
         "title": "Text helpers",

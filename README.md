@@ -32,6 +32,18 @@ Say yes, and it becomes a test. Say no, and it becomes a bug with a failing test
 
 ![Planted bugs, caught and missed](docs/images/strength.jpg)
 
+## Who it helps
+
+| At work | What they get |
+| --- | --- |
+| Business experts | Questions as plain sentences, and a report to answer on. No code to read |
+| Developers | A pytest file with the limits, crashes and empty cases in it |
+| Testers | The unusual cases, and a count of the mistakes their tests would miss |
+| Reviewers | Every result that a pull request changes |
+| Data analysts | A check of small calculations before they reach a dashboard |
+
+New to testing? The site has a [step-by-step guide](https://testpilot-python.vercel.app/#/help/guide).
+
 ## Use it
 
 **On the website.** Paste code, drop files, or give the address of a public pull request. The Python engine runs in your browser, so your code is not uploaded.
@@ -42,6 +54,7 @@ Say yes, and it becomes a test. Say no, and it becomes a bug with a failing test
 pip install git+https://github.com/MunagalaDhanush/testpilot-ai
 
 testpilot check src/          # what the code does, and what looks odd
+testpilot check src/ --report report.html  # the same in plain words
 testpilot ask src/pricing.py  # answer the questions, then write the tests
 testpilot pr --base main      # what this branch changed
 ```

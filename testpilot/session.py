@@ -6,6 +6,7 @@ import ast
 import builtins
 from typing import Any
 
+from . import brief
 from .check import run_pytest
 from .compare import Comparison, compare, touched
 from .doubts import Watch, judge
@@ -479,6 +480,14 @@ class Session:
 
     def comment(self) -> str:
         return comment(self.overview())
+
+    def message(self, finding: str) -> str:
+        """One question in plain words, for a colleague who knows the rule."""
+        return brief.message(self, finding)
+
+    def report(self, title: str) -> str:
+        """Everything in plain words, as a page to print or send."""
+        return brief.report(self, title)
 
     # Changing the code
 

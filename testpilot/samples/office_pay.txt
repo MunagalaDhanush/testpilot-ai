@@ -1,0 +1,45 @@
+"""Everyday company rules: pay, expenses, invoices and approvals."""
+
+
+def weekly_pay(hours: float, hourly_rate: float) -> float:
+    """Pay for one week. Hours above 40 are paid at one and a half times the rate."""
+    normal = min(hours, 40)
+    extra = max(hours - 40, 0)
+    return round(normal * hourly_rate + extra * hourly_rate * 1.5, 2)
+
+
+def late_fee(amount: float, days_late: int) -> float:
+    """A fee of 2 percent for invoices that are 30 days late or more."""
+    if days_late > 30:
+        return round(amount * 0.02, 2)
+    return 0.0
+
+
+def approver(amount: float) -> str:
+    """Who signs a purchase: the team lead below 1000, the manager below 10000, and the director from 10000."""
+    if amount < 1000:
+        return "team lead"
+    if amount <= 10000:
+        return "manager"
+    return "director"
+
+
+def commission(sales: float, region: str) -> float:
+    """Commission for a month. North earns 5 percent, south earns 4 percent."""
+    if region == "north":
+        share = 0.05
+    elif region == "south":
+        share = 0.04
+    return round(sales * share, 2)
+
+
+def split_budget(budget: float, teams: int) -> list[float]:
+    """Split a budget evenly, so that the parts add up to the budget."""
+    if teams < 1:
+        raise ValueError("at least one team is needed")
+    return [round(budget / teams, 2)] * teams
+
+
+def average_expense(claims: list[float]) -> float:
+    """The average expense claim."""
+    return round(sum(claims) / len(claims), 2)

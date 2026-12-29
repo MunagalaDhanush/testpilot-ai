@@ -87,3 +87,11 @@ def test_classes_and_dataclasses_are_built(one):
 def test_a_replaced_function_is_not_reported_as_tested(one):
     s, fid = one("def f(a: int):\n    return a\nf = len\n")
     assert "replaces this function" in s.explored[fid].problem
+
+
+def test_a_limit_inside_min_or_a_difference_is_tried(one):
+    s, fid = one(
+        "def pay(hours: float, rate: float) -> float:\n    return min(hours, 40) * rate + max(hours - 40, 0) * rate * 1.5\n"
+    )
+    tried = {float(dict(t.case.args)["hours"]) for t in s.explored[fid].trials}
+    assert {39.99, 40.0, 40.01} <= tried

@@ -90,7 +90,10 @@ NAMES: list[tuple[str, str]] = [
     (r"email|e_mail", "email"),
     (r"url|link|href", "url"),
     (r"percent|pct", "percent"),
-    (r"price|amount|total|cost|balance|salary|income|fee|money|subtotal|spend|revenue", "money"),
+    (
+        r"price|amount|total|cost|balance|salary|income|fee|money|subtotal|spend|revenue|budget|sales|expense|claim|wage",
+        "money",
+    ),
     (r"rate|ratio|weight|height|width|distance|temperature|score|speed|factor", "float"),
     (
         r"count|qty|quantity|num|age|year|month|day|hour|minute|second|size|length|limit|index|nights|guests|seats|stock|points|^n$|^k$|^i$|^j$|page",
@@ -342,7 +345,19 @@ class Clues(ast.NodeVisitor):
                     self.uses[where].add("added")
                 else:
                     self.uses[where].add("number")
+        if isinstance(node.op, ast.Sub):
+            self._edge([node.left, node.right])
         self.generic_visit(node)
+
+    def _edge(self, sides: list[ast.expr]) -> None:
+        """`min(hours, 40)` and `hours - 40` hold a limit just like `hours > 40` does."""
+        numbers = [c for s in sides if isinstance(s, ast.Constant) for c in constants(s) if c[0] not in "'\""]
+        for s in sides:
+            where = self.at(s)
+            if where and numbers:
+                self.near[where] += [
+                    n for n in numbers if n not in self.near[where] and float(n) not in (0, 1)
+                ]
 
     def visit_AugAssign(self, node: ast.AugAssign) -> None:
         where = self.at(node.value)
@@ -371,6 +386,8 @@ class Clues(ast.NodeVisitor):
                     self.uses[base].add("date")
         elif isinstance(node.func, ast.Name) and node.args:
             name = node.func.id
+            if name in ("min", "max") and len(node.args) > 1:
+                self._edge(node.args)
             for a in node.args:
                 where = self.at(a)
                 if where is None:

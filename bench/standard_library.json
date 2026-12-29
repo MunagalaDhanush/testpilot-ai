@@ -10,7 +10,7 @@
   "no_difference_found": 394,
   "caught_of_all": 0.589,
   "caught_after_adding_examples": 0.636,
-  "seconds": 145.6
+  "seconds": 138.7
  },
  "rows": [
   {
@@ -661,7 +661,7 @@
    "caught": 36,
    "missed": 1,
    "harmless": 3,
-   "examples": 9
+   "examples": 10
   },
   {
    "function": "statistics.variance",

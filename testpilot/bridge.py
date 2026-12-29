@@ -51,6 +51,8 @@ METHODS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "tests": lambda p: _session().tests(),
     "check": lambda p: _session().check(),
     "comment": lambda p: _session().comment(),
+    "message": lambda p: _session().message(p["finding"]),
+    "report": lambda p: _session().report(p.get("title") or "Results"),
     "update": lambda p: _session().update(p["path"], p["source"]),
     "fix": lambda p: _session().try_fix(p["id"], p["source"]),
     "save": lambda p: _session().save(),

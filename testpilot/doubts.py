@@ -38,14 +38,14 @@ STRICT = re.compile(
     re.I,
 )
 REACHES = re.compile(
-    r"\b(?:at least|from|starting at|no less than|minimum(?: of)?)\s+\$?(\d+(?:\.\d+)?)|\$?(\d+(?:\.\d+)?)\s*(?:%|\w+)?\s*(?:or|and)\s+(?:more|over|above|up|older|longer)\b|\$?(\d+(?:\.\d+)?)\+",
+    r"\b(?:at least|from|starting at|no less than|minimum(?: of)?)\s+\$?(\d+(?:\.\d+)?)|\$?(\d+(?:\.\d+)?)\s*(?:%|\w+)?(?:\s+\w+)?\s*\b(?:or|and)\s+(?:more|over|above|up|older|longer|later)\b|\$?(\d+(?:\.\d+)?)\+",
     re.I,
 )
 UNDER = re.compile(
     r"\b(?:under|less than|below|fewer than|younger than|shorter than|before)\s+\$?(\d+(?:\.\d+)?)", re.I
 )
 UP_TO = re.compile(
-    r"\b(?:up to|at most|no more than|maximum(?: of)?|within)\s+\$?(\d+(?:\.\d+)?)|\$?(\d+(?:\.\d+)?)\s*(?:%|\w+)?\s*or\s+(?:less|fewer|under|below|younger)\b",
+    r"\b(?:up to|at most|no more than|maximum(?: of)?|within)\s+\$?(\d+(?:\.\d+)?)|\$?(\d+(?:\.\d+)?)\s*(?:%|\w+)?(?:\s+\w+)?\s*\bor\s+(?:less|fewer|under|below|younger|earlier)\b",
     re.I,
 )
 RAISES = re.compile(r"\b(?:raises?|throws?)\b[\s:`]*([A-Z]\w+(?:Error|Exception))", re.I)
@@ -395,21 +395,21 @@ def _promises(fn: Function, given: dict[str, str], o: Outcome):  # type: ignore[
         )
     if (
         isinstance(value, list | tuple)
-        and re.search(r"\b(?:add up to|adds up to|sum(?:s)? to)\b", fn.doc, re.I)
+        and (promise := re.search(r"\b(?:adds? up to|sums? to)(?:\s+(?:the|its))?\s+(\w+)", fn.doc, re.I))
         and value
         and all(isinstance(x, int | float) for x in value)
     ):
         for n, v in given.items():
             if (
                 is_number(v)
-                and re.search(r"total|amount|sum|bill|price", n)
+                and (promise[1].lower() in n.lower() or re.search(r"total|amount|sum|bill|price", n))
                 and abs(sum(value) - float(v)) > 0.0049
             ):
                 yield Doubt(
                     "sum",
                     95,
                     f"The parts add up to {round(sum(value), 2)}, not {v}.",
-                    quote="add up to the total",
+                    quote=promise[0],
                 )
 
 

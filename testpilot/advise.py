@@ -43,7 +43,12 @@ def advise(session: Session | None, place: str, fid: str | None = None) -> dict[
             "mood": "idle",
             "say": "I run your code, find what looks odd, and ask you about it.",
             "tips": [],
-            "asks": ["What does TestPilot do?", "Where does my code run?", "Which code can it test?"],
+            "asks": [
+                "I am new to testing. What is a test?",
+                "Who is it for at work?",
+                "Where does my code run?",
+                "Which code can it test?",
+            ],
         }
     s = session.summary()
     found = session._findings()
@@ -133,6 +138,7 @@ def advise(session: Session | None, place: str, fid: str | None = None) -> dict[
             )
         asks = [
             "How do I decide?",
+            "What if I do not know the answer?",
             "What happens when I say no?",
             "Why does it ask me questions?",
             "What does this error mean?",
@@ -214,7 +220,12 @@ def advise(session: Session | None, place: str, fid: str | None = None) -> dict[
             say = f"{_count(s['bugs'], 'test will', 'tests will')} fail until the code is fixed. That is what they are for."
         else:
             say = f"{_count(s['tests'], 'example is', 'examples are')} ready. The file needs only pytest, not TestPilot."
-        asks = ["How do I run these tests?", "How do I add it to GitHub?", "What should I tell my team?"]
+        asks = [
+            "How do I run these tests?",
+            "How do I add it to GitHub?",
+            "What should I tell my team?",
+            "Can I share this with someone who does not code?",
+        ]
     return {"mood": mood, "say": say, "tips": [t for t in tips if t][:3], "asks": asks}
 
 

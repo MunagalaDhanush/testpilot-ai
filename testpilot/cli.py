@@ -193,6 +193,9 @@ def main(argv: list[str] | None = None) -> int:
     one = sub.add_parser("check", help="explore code and list the results a person should look at")
     one.add_argument("paths", nargs="*")
     one.add_argument("--write", action="store_true", help="write the settled examples to tests/")
+    one.add_argument(
+        "--report", metavar="FILE", help="write a page in plain words, for people who do not read code"
+    )
     one.add_argument("--json", action="store_true", help="print everything as JSON")
     two = sub.add_parser("ask", help="answer the questions here, then write the tests")
     two.add_argument("paths", nargs="*")
@@ -238,6 +241,9 @@ def main(argv: list[str] | None = None) -> int:
         show(session)
         if args.write:
             save_tests(session, root)
+        if args.report:
+            Path(args.report).write_text(session.report("What the code does"), encoding="utf-8")
+            print(f"Wrote {args.report}")
     else:
         try:
             ask(session)

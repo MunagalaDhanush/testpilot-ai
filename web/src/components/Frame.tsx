@@ -12,7 +12,7 @@ export function Steps({ view, bench, request, go }: { view: View; bench: Bench; 
   return <nav className="steps" aria-label="Steps"><ol>{steps.map((s) => <li key={s.id}><button type="button" aria-current={s.id === now ? 'step' : undefined} onClick={() => go(s.id)}><Icon name={s.id} size={19} /><span>{s.name}</span>{!!s.count && <em aria-label={`${s.count} ${s.id === 'questions' ? 'open' : 'different'}`}>{s.count}</em>}</button></li>)}</ol></nav>;
 }
 
-const PAGES = [['faq', 'Questions and answers'], ['accuracy', 'Accuracy and limits'], ['privacy', 'Privacy'], ['terms', 'Terms'], ['notices', 'Open-source notices']] as const;
+const PAGES = [['guide', 'How to use it'], ['work', 'At work'], ['faq', 'Questions and answers'], ['accuracy', 'Accuracy and limits'], ['privacy', 'Privacy'], ['terms', 'Terms'], ['notices', 'Open-source notices']] as const;
 export function Footer({ big, onPage, onHome }: { big?: boolean; onPage(p: string): void; onHome(): void }) {
   const links = PAGES.map(([id, name]) => <li key={id}><button type="button" onClick={() => onPage(id)}>{name}</button></li>), mine = <><p>© {years()} {OWNER.name}. All rights reserved.</p><p>Designed by {OWNER.name}</p></>;
   if (!big) return <footer className="foot"><div className="foot-end">{mine}<ul>{links}</ul></div></footer>;
