@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
       # Install your own packages here if your code needs them.
-      - uses: MunagalaDhanush/testpilot-ai@v2
+      - uses: MunagalaDhanush/testpilot-ai@main
 `;
 const CLI = `pip install git+https://github.com/MunagalaDhanush/testpilot-ai
 

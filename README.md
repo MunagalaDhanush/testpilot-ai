@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: MunagalaDhanush/testpilot-ai@v2
+      - uses: MunagalaDhanush/testpilot-ai@main
 ```
 
 ## How well it works
