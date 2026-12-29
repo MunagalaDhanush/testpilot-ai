@@ -107,7 +107,7 @@ def is_number(text: str) -> bool:
 def around(text: str, whole: bool) -> list[str]:
     """The value itself, and the values just under and just over it."""
     if whole:
-        n = int(float(text))
+        n = int(ast.literal_eval(text))  # not through float, which rounds very large numbers
         return [str(n), str(n - 1), str(n + 1)]
     x = float(text)
     step = 0.01 if abs(x) >= 0.1 or x == 0 else abs(x) / 10
@@ -146,7 +146,8 @@ def pool(kind: Kind, near: tuple[str, ...] = (), seen: tuple[str, ...] = (), dep
     if name in ("any", "int") and near and all(n[0] in "'\"" for n in near):
         return _unique([*near, *POOLS["str"][:6]])
     if name == "any":
-        return _unique([*pool(Kind("int"), near, seen, depth)[:6], *POOLS["str"][:4]])
+        limits = 3 * len({v for v in (*near, *seen) if is_number(v)})
+        return _unique([*pool(Kind("int"), near, seen, depth)[: 6 + limits], *POOLS["str"][:4]])
     if name in POOLS:
         out = list(POOLS[name])
         extra = [

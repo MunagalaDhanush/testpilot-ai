@@ -10,7 +10,7 @@
   "no_difference_found": 394,
   "caught_of_all": 0.589,
   "caught_after_adding_examples": 0.636,
-  "seconds": 150.8
+  "seconds": 145.6
  },
  "rows": [
   {
@@ -741,7 +741,7 @@
    "caught": 10,
    "missed": 0,
    "harmless": 4,
-   "examples": 7
+   "examples": 6
   },
   {
    "function": "string.capwords",

@@ -1,3 +1,5 @@
+import pytest
+
 from testpilot.samples import sample
 from testpilot.session import Session
 
@@ -76,3 +78,38 @@ def test_the_comment_mentions_changes_and_open_questions(opened):
 
 def test_samples_hold_what_they_promise():
     assert set(sample("booking")) >= {"title", "about", "files", "before", "request"}
+
+
+SIZES = '''
+STEPS = [10**x for x in (3, 6, 9, 12, 24)]
+NAMES = ["thousand", "million", "billion", "trillion", "septillion"]
+
+
+def short(value{hint}):
+    """A large number in words."""
+    if value < STEPS[0]:
+        return str(value)
+    i = max(k for k, s in enumerate(STEPS) if value >= s)
+    shown = round(value / STEPS[i], 1)
+    {carry}
+    return f"{{shown}} {{NAMES[i]}}"
+'''
+
+
+@pytest.mark.parametrize("hint", ["", ": int", ": float"])
+def test_limits_kept_outside_the_function_are_tried(hint):
+    """Found with a real pull request: numbers just below the next unit were never tried."""
+    old = SIZES.format(hint=hint, carry="pass")
+    new = SIZES.format(
+        hint=hint,
+        carry="if i + 1 < len(STEPS) and shown * STEPS[i] >= STEPS[i + 1]: i, shown = i + 1, 1.0",
+    )
+    (row,) = Session({"m.py": new}, {"m.py": old}).compare()
+    assert row["state"] == "different"
+    assert any(d["before"]["text"].startswith("'1000.0 ") for d in row["differences"])
+
+
+def test_very_large_whole_numbers_stay_exact():
+    from testpilot.inputs import around
+
+    assert around(str(10**24), True) == [str(10**24), str(10**24 - 1), str(10**24 + 1)]

@@ -67,7 +67,7 @@ def explore(
         out.problem = str(e)
         return out
     try:
-        supply = Supply(fn, _constants_of(fn))
+        supply = Supply(fn, [*_constants_of(fn), *_named_limits(project, fn)])
     except RecursionError:
         out.problem = "Its inputs are too deeply nested to build."
         return out
@@ -152,6 +152,26 @@ def _constants_of(fn: Function) -> list[str]:
     if isinstance(body, ast.FunctionDef | ast.AsyncFunctionDef) and ast.get_docstring(body):
         body.body = body.body[1:] or [ast.Pass()]
     return constants(body)[:24]
+
+
+def _named_limits(project: Project, fn: Function) -> list[str]:
+    """Numbers kept outside the function, such as LIMIT = 50 or SIZES = [10**3, 10**6]."""
+    try:
+        have = vars(project.load(fn.path))
+        tree = ast.parse(textwrap.dedent(fn.source))
+    except (LoadError, SyntaxError):
+        return []
+    out: list[str] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Name) or not isinstance(node.ctx, ast.Load):
+            continue
+        value = have.get(node.id)
+        many = [*value, *value.values()] if isinstance(value, dict) else value
+        if isinstance(many, list | tuple | set | frozenset) and len(many) <= 60:
+            out += [repr(v) for v in many if type(v) in (int, float)]
+        elif type(value) in (int, float):
+            out.append(repr(value))
+    return [v for v in dict.fromkeys(out) if v not in ("nan", "inf", "-inf")][:16]
 
 
 def finding_id(fn: Function, case: Case) -> str:
