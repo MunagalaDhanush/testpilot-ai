@@ -403,7 +403,7 @@ def _promises(fn: Function, given: dict[str, str], o: Outcome):  # type: ignore[
             if (
                 is_number(v)
                 and (promise[1].lower() in n.lower() or re.search(r"total|amount|sum|bill|price", n))
-                and abs(sum(value) - round(float(v), 2)) > 0.0051
+                and abs(sum(value) - float(v)) > (0.0051 if _whole_cents(float(v)) else 0.0101)
             ):
                 yield Doubt(
                     "sum",
@@ -412,6 +412,11 @@ def _promises(fn: Function, given: dict[str, str], o: Outcome):  # type: ignore[
                     quote=promise[0],
                     expected=_fair_parts(float(v), len(value)) if max(value) - min(value) < 0.011 else "",
                 )
+
+
+def _whole_cents(amount: float) -> bool:
+    """49.995 cannot be split into whole cents, so 49.99 and 50.00 are both fair."""
+    return abs(amount * 100 - round(amount * 100)) < 1e-6
 
 
 def _fair_parts(total: float, parts: int) -> str:
