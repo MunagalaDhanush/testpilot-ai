@@ -1,0 +1,10 @@
+pyproject.toml
+uv.lock
+tests
+bench
+docs
+.venv
+.github
+web/node_modules
+web/dist
+web/public/py

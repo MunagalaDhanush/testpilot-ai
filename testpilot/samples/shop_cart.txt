@@ -1,0 +1,53 @@
+"""A shopping cart."""
+
+from dataclasses import dataclass
+
+from shop.pricing import discounted, shipping
+
+
+@dataclass
+class Item:
+    name: str
+    price: float
+    quantity: int = 1
+
+
+def subtotal(items: list[Item]) -> float:
+    """The cost of everything in the cart, before shipping."""
+    return round(sum(i.price * i.quantity for i in items), 2)
+
+
+def checkout(items: list[Item], coupon: str = "") -> float:
+    """The amount to pay. SAVE10 takes 10 percent off, WELCOME takes 10 dollars off."""
+    total = subtotal(items)
+    if coupon == "SAVE10":
+        total = discounted(total, 10)
+    elif coupon == "WELCOME":
+        total = total - 10
+    return round(total + shipping(total), 2)
+
+
+def cheapest_first(items: list[Item]) -> list[Item]:
+    """The items from the lowest to the highest price."""
+    items.sort(key=lambda i: i.price)
+    return items
+
+
+def add_tag(tag: str, tags: list = []) -> list:
+    """Add a tag to a list of tags."""
+    tags.append(tag)
+    return tags
+
+
+class Stock:
+    """How many of one product are left."""
+
+    def __init__(self, count: int):
+        self.count = count
+
+    def take(self, quantity: int) -> int:
+        """Take some out, and return how many are left."""
+        if quantity > self.count:
+            raise ValueError("not enough in stock")
+        self.count -= quantity
+        return self.count

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "testpilot-ai"
+version = "2.0.0"
+description = "Runs your Python code, asks you about what looks odd, and turns your answers into tests"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Dhanush Munagala", email = "dhanushmunagala1612@gmail.com" }]
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "httpx>=0.27"]
+
+[dependency-groups]
+dev = ["coverage>=7", "fastapi>=0.115", "httpx>=0.27", "mypy>=1.13", "pytest>=8", "ruff>=0.8", "uvicorn>=0.32"]
+
+[project.scripts]
+testpilot = "testpilot.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["testpilot"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PIE", "RET", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM108", "RUF005", "B023"]
+
+[tool.mypy]
+strict = true
+packages = ["testpilot", "server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["testpilot", "server"]

@@ -1,0 +1,41 @@
+{
+  "name": "testpilot-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The screens of TestPilot. The work is done by the Python engine, which runs in a web worker.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare-python": "node scripts/python.mjs",
+    "dev": "npm run prepare-python && vite",
+    "build": "npm run prepare-python && tsc -p . && vite build",
+    "typecheck": "tsc -p .",
+    "notices": "node scripts/notices.mjs"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource/b612": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@lezer/highlight": "^1.2.5",
+    "pyodide": "314.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

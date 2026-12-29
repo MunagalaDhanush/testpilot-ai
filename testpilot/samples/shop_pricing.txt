@@ -1,0 +1,54 @@
+"""Prices for a small online shop."""
+
+
+def discounted(price: float, percent: float) -> float:
+    """Price after a percentage discount.
+
+    >>> discounted(80, 25)
+    60.0
+    """
+    return round(price - price * percent / 100, 2)
+
+
+def shipping(total: float, member: bool = False) -> float:
+    """Shipping is free for orders of 50 or more, and always free for members."""
+    if member:
+        return 0.0
+    if total > 50:
+        return 0.0
+    if total > 20:
+        return 3.99
+    return 5.99
+
+
+def loyalty_points(spent: float, tier: str) -> int:
+    """Points for a purchase. Silver earns double, gold earns triple."""
+    if tier == "gold":
+        rate = 3
+    elif tier == "silver":
+        rate = 2
+    elif tier == "basic":
+        rate = 1
+    return int(spent * rate)
+
+
+def average_order(totals: list[float]) -> float:
+    """The average value of an order."""
+    return round(sum(totals) / len(totals), 2)
+
+
+def best_price(prices: dict[str, float]) -> str:
+    """The name of the shop with the lowest price."""
+    best = None
+    for name, price in prices.items():
+        if best is None or price < prices[best]:
+            best = name
+    return best
+
+
+def split_bill(total: float, people: int) -> list[float]:
+    """Split a bill so that the shares add up to the total."""
+    if people < 1:
+        raise ValueError("at least one person must pay")
+    share = round(total / people, 2)
+    return [share] * people

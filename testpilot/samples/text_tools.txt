@@ -1,0 +1,60 @@
+"""Small helpers for working with text."""
+
+import re
+
+
+def slugify(title: str) -> str:
+    """Turn a title into the last part of a web address.
+
+    >>> slugify("Hello World")
+    'hello-world'
+    """
+    text = title.lower()
+    text = re.sub(r"[^a-z0-9 ]", "", text)
+    return text.replace(" ", "-")
+
+
+def format_duration(seconds: int) -> str:
+    """Show seconds as minutes and seconds, such as 2m 5s."""
+    minutes = seconds // 60
+    return f"{minutes}m {seconds % 60}s"
+
+
+def parse_duration(text: str) -> int:
+    """Read a length of time such as 2m 5s, and return the seconds."""
+    total = 0
+    for part in text.split():
+        if part.endswith("m"):
+            total += int(part[:-1]) * 60
+        elif part.endswith("s"):
+            total += int(part[:-1])
+    return total
+
+
+def initials(name: str) -> str:
+    """The first letter of each name, in capitals."""
+    return "".join(part[0] for part in name.split(" ")).upper()
+
+
+def shorten(text: str, limit: int = 20) -> str:
+    """Cut text to at most 20 letters, with dots when something is missing."""
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "..."
+
+
+def password_strength(password: str) -> str:
+    """Weak under 8 letters, strong from 12, and good in between."""
+    if len(password) < 8:
+        return "weak"
+    if len(password) > 12:
+        return "strong"
+    return "good"
+
+
+def count_words(text: str) -> dict[str, int]:
+    """How often each word appears."""
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts

@@ -1,0 +1,997 @@
+{
+ "total": {
+  "python": "3.13.18",
+  "functions": 98,
+  "ran": 87,
+  "line_coverage": 0.855,
+  "planted": 1083,
+  "caught": 638,
+  "missed": 51,
+  "no_difference_found": 394,
+  "caught_of_all": 0.589,
+  "caught_after_adding_examples": 0.636,
+  "seconds": 150.8
+ },
+ "rows": [
+  {
+   "function": "bisect.insort_right",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "bisect.bisect_right",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "bisect.insort_left",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "bisect.bisect_left",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "calendar.isleap",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 12,
+   "missed": 3,
+   "harmless": 0,
+   "examples": 9
+  },
+  {
+   "function": "calendar.leapdays",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 15,
+   "missed": 7,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "calendar.weekday",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 4,
+   "missed": 3,
+   "harmless": 3,
+   "examples": 8
+  },
+  {
+   "function": "calendar.monthrange",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 6,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "calendar.setfirstweekday",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 6,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 5
+  },
+  {
+   "function": "calendar.format",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 3
+  },
+  {
+   "function": "calendar.formatstring",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 3
+  },
+  {
+   "function": "calendar.timegm",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 14,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 4
+  },
+  {
+   "function": "calendar.main",
+   "ran": false,
+   "why": "It starts or stops programs.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "colorsys.rgb_to_yiq",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 23,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "colorsys.yiq_to_rgb",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 34,
+   "missed": 1,
+   "harmless": 5,
+   "examples": 10
+  },
+  {
+   "function": "colorsys.rgb_to_hls",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 33,
+   "missed": 2,
+   "harmless": 1,
+   "examples": 10
+  },
+  {
+   "function": "colorsys.hls_to_rgb",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 16,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 10
+  },
+  {
+   "function": "colorsys.rgb_to_hsv",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 25,
+   "missed": 1,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "colorsys.hsv_to_rgb",
+   "ran": true,
+   "why": "",
+   "coverage": 0.5,
+   "caught": 20,
+   "missed": 0,
+   "harmless": 20,
+   "examples": 4
+  },
+  {
+   "function": "difflib.get_close_matches",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 17,
+   "missed": 4,
+   "harmless": 3,
+   "examples": 10
+  },
+  {
+   "function": "difflib.IS_LINE_JUNK",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 6
+  },
+  {
+   "function": "difflib.IS_CHARACTER_JUNK",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 5
+  },
+  {
+   "function": "difflib.unified_diff",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 26,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 10
+  },
+  {
+   "function": "difflib.context_diff",
+   "ran": true,
+   "why": "",
+   "coverage": 0.038,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 34,
+   "examples": 2
+  },
+  {
+   "function": "difflib.diff_bytes",
+   "ran": true,
+   "why": "",
+   "coverage": 0.818,
+   "caught": 5,
+   "missed": 0,
+   "harmless": 3,
+   "examples": 5
+  },
+  {
+   "function": "difflib.ndiff",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "difflib.restore",
+   "ran": true,
+   "why": "",
+   "coverage": 0.833,
+   "caught": 5,
+   "missed": 0,
+   "harmless": 5,
+   "examples": 6
+  },
+  {
+   "function": "fnmatch.fnmatch",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 5
+  },
+  {
+   "function": "fnmatch.filter",
+   "ran": true,
+   "why": "",
+   "coverage": 0.727,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 6
+  },
+  {
+   "function": "fnmatch.fnmatchcase",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "fnmatch.translate",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 4
+  },
+  {
+   "function": "heapq.heappush",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "heapq.heappop",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "heapq.heapreplace",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "heapq.heappushpop",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "heapq.heapify",
+   "ran": false,
+   "why": "The file replaces this function with another version when it loads.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "heapq.merge",
+   "ran": true,
+   "why": "",
+   "coverage": 0.457,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 25,
+   "examples": 4
+  },
+  {
+   "function": "heapq.nsmallest",
+   "ran": true,
+   "why": "",
+   "coverage": 0.7,
+   "caught": 15,
+   "missed": 0,
+   "harmless": 13,
+   "examples": 10
+  },
+  {
+   "function": "heapq.nlargest",
+   "ran": true,
+   "why": "",
+   "coverage": 0.7,
+   "caught": 21,
+   "missed": 0,
+   "harmless": 14,
+   "examples": 10
+  },
+  {
+   "function": "html.escape",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 8,
+   "missed": 3,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "html.unescape",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 4
+  },
+  {
+   "function": "quopri.needsquoting",
+   "ran": true,
+   "why": "",
+   "coverage": 0.167,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 12,
+   "examples": 1
+  },
+  {
+   "function": "quopri.quote",
+   "ran": true,
+   "why": "",
+   "coverage": 0.333,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 8,
+   "examples": 1
+  },
+  {
+   "function": "quopri.encode",
+   "ran": true,
+   "why": "",
+   "coverage": 0.069,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 32,
+   "examples": 1
+  },
+  {
+   "function": "quopri.encodestring",
+   "ran": true,
+   "why": "",
+   "coverage": 0.286,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 3,
+   "examples": 1
+  },
+  {
+   "function": "quopri.decode",
+   "ran": true,
+   "why": "",
+   "coverage": 0.065,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 39,
+   "examples": 1
+  },
+  {
+   "function": "quopri.decodestring",
+   "ran": true,
+   "why": "",
+   "coverage": 0.286,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 4
+  },
+  {
+   "function": "quopri.ishex",
+   "ran": true,
+   "why": "",
+   "coverage": 0.5,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 14,
+   "examples": 1
+  },
+  {
+   "function": "quopri.unhex",
+   "ran": true,
+   "why": "",
+   "coverage": 0.333,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 24,
+   "examples": 2
+  },
+  {
+   "function": "quopri.main",
+   "ran": false,
+   "why": "It works with files on disk.",
+   "coverage": 0.0,
+   "caught": 0,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 0
+  },
+  {
+   "function": "shlex.split",
+   "ran": true,
+   "why": "",
+   "coverage": 0.857,
+   "caught": 2,
+   "missed": 1,
+   "harmless": 2,
+   "examples": 10
+  },
+  {
+   "function": "shlex.join",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 3
+  },
+  {
+   "function": "shlex.quote",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 10,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "statistics.mean",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 6,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 6
+  },
+  {
+   "function": "statistics.fmean",
+   "ran": true,
+   "why": "",
+   "coverage": 0.765,
+   "caught": 10,
+   "missed": 0,
+   "harmless": 4,
+   "examples": 6
+  },
+  {
+   "function": "statistics.geometric_mean",
+   "ran": true,
+   "why": "",
+   "coverage": 0.909,
+   "caught": 18,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 6
+  },
+  {
+   "function": "statistics.harmonic_mean",
+   "ran": true,
+   "why": "",
+   "coverage": 0.889,
+   "caught": 21,
+   "missed": 7,
+   "harmless": 3,
+   "examples": 10
+  },
+  {
+   "function": "statistics.median",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 17,
+   "missed": 1,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "statistics.median_low",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 14,
+   "missed": 1,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "statistics.median_high",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 6,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "statistics.median_grouped",
+   "ran": true,
+   "why": "",
+   "coverage": 0.929,
+   "caught": 13,
+   "missed": 2,
+   "harmless": 1,
+   "examples": 4
+  },
+  {
+   "function": "statistics.mode",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 5
+  },
+  {
+   "function": "statistics.multimode",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 4,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 4
+  },
+  {
+   "function": "statistics.kde",
+   "ran": true,
+   "why": "",
+   "coverage": 0.981,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 37,
+   "examples": 10
+  },
+  {
+   "function": "statistics.quantiles",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 36,
+   "missed": 1,
+   "harmless": 3,
+   "examples": 9
+  },
+  {
+   "function": "statistics.variance",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 8,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "statistics.pvariance",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 6,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "statistics.stdev",
+   "ran": true,
+   "why": "",
+   "coverage": 0.8,
+   "caught": 6,
+   "missed": 2,
+   "harmless": 2,
+   "examples": 5
+  },
+  {
+   "function": "statistics.pstdev",
+   "ran": true,
+   "why": "",
+   "coverage": 0.8,
+   "caught": 4,
+   "missed": 2,
+   "harmless": 2,
+   "examples": 5
+  },
+  {
+   "function": "statistics.covariance",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 8,
+   "missed": 2,
+   "harmless": 4,
+   "examples": 5
+  },
+  {
+   "function": "statistics.correlation",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 21,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 10
+  },
+  {
+   "function": "statistics.linear_regression",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 17,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 7
+  },
+  {
+   "function": "statistics.kde_random",
+   "ran": true,
+   "why": "",
+   "coverage": 0.938,
+   "caught": 10,
+   "missed": 0,
+   "harmless": 4,
+   "examples": 7
+  },
+  {
+   "function": "string.capwords",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 1,
+   "harmless": 0,
+   "examples": 5
+  },
+  {
+   "function": "stringprep.in_table_a1",
+   "ran": true,
+   "why": "",
+   "coverage": 0.25,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 14,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_b1",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.map_table_b3",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 3
+  },
+  {
+   "function": "stringprep.map_table_b2",
+   "ran": true,
+   "why": "",
+   "coverage": 0.857,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 3
+  },
+  {
+   "function": "stringprep.in_table_c11",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c12",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 4,
+   "missed": 1,
+   "harmless": 1,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c11_c12",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 3
+  },
+  {
+   "function": "stringprep.in_table_c21",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 4,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c22",
+   "ran": true,
+   "why": "",
+   "coverage": 0.5,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 9,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c21_c22",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c3",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c4",
+   "ran": true,
+   "why": "",
+   "coverage": 0.5,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 12,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c5",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 1,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c6",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c7",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c8",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_c9",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_d1",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 2,
+   "missed": 0,
+   "harmless": 2,
+   "examples": 2
+  },
+  {
+   "function": "stringprep.in_table_d2",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 3
+  },
+  {
+   "function": "textwrap.wrap",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "textwrap.fill",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 1,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 5
+  },
+  {
+   "function": "textwrap.shorten",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 0,
+   "examples": 10
+  },
+  {
+   "function": "textwrap.dedent",
+   "ran": true,
+   "why": "",
+   "coverage": 0.579,
+   "caught": 3,
+   "missed": 0,
+   "harmless": 8,
+   "examples": 4
+  },
+  {
+   "function": "textwrap.indent",
+   "ran": true,
+   "why": "",
+   "coverage": 1.0,
+   "caught": 5,
+   "missed": 1,
+   "harmless": 0,
+   "examples": 6
+  }
+ ]
+}

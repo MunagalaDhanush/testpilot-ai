@@ -1,0 +1,53 @@
+name: TestPilot
+description: Runs the old and the new Python code side by side and comments when a pull request changes behavior
+author: Dhanush Munagala
+branding: { icon: send, color: orange }
+inputs:
+  comment:
+    description: Write a comment on the pull request
+    default: "true"
+  fail-on-change:
+    description: Fail the check when a function behaves differently
+    default: "false"
+  working-directory:
+    description: The folder with the Python code
+    default: "."
+  token:
+    description: Used only to write the comment
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Compare the old and the new code
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        BASE: ${{ github.base_ref }}
+        FAIL: ${{ inputs.fail-on-change }}
+      run: |
+        # Only the engine is put on the path, so that it can never hide a module of yours. It needs no packages.
+        mkdir -p "$RUNNER_TEMP/testpilot-engine"
+        cp -r "$GITHUB_ACTION_PATH/testpilot" "$RUNNER_TEMP/testpilot-engine/"
+        git rev-parse --verify --quiet "origin/$BASE" > /dev/null || git fetch --quiet origin "$BASE:refs/remotes/origin/$BASE"
+        flags=(); [ "$FAIL" = "true" ] && flags+=(--fail-on-change)
+        code=0
+        PYTHONPATH="$RUNNER_TEMP/testpilot-engine" PYTHONDONTWRITEBYTECODE=1 python3 -m testpilot pr --base "origin/$BASE" --comment "$RUNNER_TEMP/testpilot.md" "${flags[@]}" || code=$?
+        [ -f "$RUNNER_TEMP/testpilot.md" ] && cat "$RUNNER_TEMP/testpilot.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "TESTPILOT_CODE=$code" >> "$GITHUB_ENV"
+    - name: Comment on the pull request
+      if: inputs.comment == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        file="$RUNNER_TEMP/testpilot.md"
+        [ -f "$file" ] && [ -n "$NUMBER" ] || exit 0
+        printf '\n<!-- testpilot -->\n' >> "$file"
+        # Update the earlier comment, so that a pull request never fills up with them.
+        old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq '.[] | select(.user.type == "Bot" and (.body | contains("<!-- testpilot -->"))) | .id' | head -n 1) || old=""
+        if [ -n "$old" ]; then gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F "body=@$file" > /dev/null
+        else gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F "body=@$file" > /dev/null; fi || echo "::warning::TestPilot could not write a comment. The result is in the summary of this run. Requests from forks and jobs without pull-requests: write cannot comment."
+    - name: Result
+      shell: bash
+      run: exit "${TESTPILOT_CODE:-0}"

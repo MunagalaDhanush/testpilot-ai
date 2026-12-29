@@ -1,0 +1,47 @@
+"""Room rates for a small hotel."""
+
+
+def nightly_rate(room: str, weekend: bool = False) -> int:
+    """The price of one night in dollars."""
+    if room == "suite":
+        rate = 240
+    elif room == "double":
+        rate = 150
+    else:
+        rate = 110
+    if weekend:
+        rate = rate + 30
+    return rate
+
+
+def stay_discount(nights: int) -> int:
+    """The discount in percent. A week or longer gets 15, three nights or more gets 5."""
+    if nights >= 7:
+        return 15
+    if nights >= 3:
+        return 5
+    return 0
+
+
+def stay_price(room: str, nights: int, weekend_nights: int = 0) -> float:
+    """The price of a whole stay, after the discount for longer stays."""
+    if nights < 1:
+        raise ValueError("a stay has at least one night")
+    total = 0
+    for night in range(nights):
+        total = total + nightly_rate(room, night < weekend_nights)
+    return round(total * (100 - stay_discount(nights)) / 100, 2)
+
+
+def cancellation_fee(price: float, days_before: int) -> float:
+    """Free until 14 days before arrival, half the price until 2 days before, then the full price."""
+    if days_before >= 14:
+        return 0.0
+    if days_before >= 2:
+        return round(price / 2, 2)
+    return price
+
+
+def guest_name(first: str, last: str) -> str:
+    """The name as it is printed on the key card."""
+    return (first.strip() + " " + last.strip()).strip().upper()
