@@ -146,7 +146,8 @@ def test_gemini_sends_the_key_in_a_header_and_reads_the_reply():
 
 
 @pytest.mark.parametrize(
-    ("status", "words"), [(429, "limit"), (404, "not available"), (403, "refused"), (500, "usable")]
+    ("status", "words"),
+    [(429, "limit"), (404, "not available"), (403, "refused"), (500, "busy"), (400, "could not work")],
 )
 def test_gemini_errors_become_plain_words(status, words):
     model = Gemini(
@@ -166,3 +167,23 @@ def test_the_plan_is_free_unless_said_otherwise(monkeypatch):
     assert from_environment().free is True
     monkeypatch.setenv("GEMINI_PAID", "true")
     assert from_environment().free is False
+
+
+@pytest.mark.parametrize(("first", "calls", "works"), [(503, 2, True), (429, 1, False)])
+def test_a_busy_service_gets_a_second_try_and_a_used_up_limit_does_not(first, calls, works):
+    seen = []
+
+    def answer(request):
+        seen.append(request)
+        if len(seen) == 1:
+            return httpx.Response(first, text="busy")
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}]})
+
+    model = Gemini("k", "m", True, httpx.AsyncClient(transport=httpx.MockTransport(answer)))
+    model.pause = 0
+    if works:
+        assert asyncio.run(model.ask("r", "p", {})) == {"a": 1}
+    else:
+        with pytest.raises(ModelError):
+            asyncio.run(model.ask("r", "p", {}))
+    assert len(seen) == calls

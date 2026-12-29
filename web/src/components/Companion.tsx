@@ -30,7 +30,7 @@ export function Companion({ place, id, finding, tick, busy: working, health, lea
       } catch (e) { last({ q, a: mine.text, note: e instanceof Error ? e.message : 'The AI did not answer.' }); }
     } catch (e) { last({ q, a: [e instanceof Error ? e.message : 'I could not answer that.'] }); } finally { setBusy(false); }
   }
-  const asked = new Set(log.map((e) => e.q)), asks = (advice?.asks ?? []).filter((q) => !asked.has(q)).slice(0, 4), say = working ? 'I am running your code. Each function shows up here as soon as it is done.' : advice?.say ?? 'I run your code, find what looks odd, and ask you about it.';
+  const asked = new Set(log.map((e) => e.q)), asks = (advice?.asks ?? []).filter((q) => !asked.has(q)).slice(0, log.length ? 2 : 4), say = working ? 'I am running your code. Each function shows up here as soon as it is done.' : advice?.say ?? 'I run your code, find what looks odd, and ask you about it.';
   const mood = leaving || fresh ? 'streaming' : busy || working ? 'thinking' : text ? 'listening' : talk ? 'speaking' : advice?.mood ?? 'idle';
   return <aside className="companion" aria-label="Companion" data-leaving={leaving}>
     <div className="stage-top"><div className="agent" aria-hidden="true">{DRAWS ? <Suspense fallback={null}><Figure state={mood as 'idle'} className="agent-root" /></Suspense> : <span className="orb large">{Array.from({ length: 60 }, (_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}</span>}</div><span className="status"><i data-busy={busy || working} />{busy ? 'Thinking' : PLACES[place] ?? 'Ready'}</span><button type="button" className="round on-dark" aria-label="Send the companion away" onClick={onClose}><Icon name="close" /></button></div>

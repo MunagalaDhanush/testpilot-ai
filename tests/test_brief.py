@@ -65,3 +65,23 @@ def test_everyday_ways_to_write_a_limit(one):
     ):
         s, _ = one(f'def rule(n: int) -> int:\n    """{rule}"""\n    return 1 if n {wrong} 30 else 0\n')
         assert any(d.rule == "limit" for f in s._findings() for d in f.doubts), rule
+
+
+def test_a_split_that_loses_a_cent_comes_with_the_right_split(opened):
+    s = opened("office")
+    f = first(s, "split_budget")
+    assert f.doubts[0].expected == "[33.34, 33.33, 33.33]"
+
+
+def test_a_correct_split_is_not_questioned(one):
+    s, _ = one(
+        '''
+        def split(total: float, people: int) -> list[float]:
+            """Shares that add up to the total."""
+            if people < 1:
+                raise ValueError("nobody")
+            cents, left = divmod(round(total * 100), people)
+            return [(cents + (i < left)) / 100 for i in range(people)]
+        '''
+    )
+    assert not [f.call for f in s._findings() if f.weight >= 50]

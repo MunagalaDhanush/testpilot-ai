@@ -403,14 +403,21 @@ def _promises(fn: Function, given: dict[str, str], o: Outcome):  # type: ignore[
             if (
                 is_number(v)
                 and (promise[1].lower() in n.lower() or re.search(r"total|amount|sum|bill|price", n))
-                and abs(sum(value) - float(v)) > 0.0049
+                and abs(sum(value) - round(float(v), 2)) > 0.0051
             ):
                 yield Doubt(
                     "sum",
                     95,
                     f"The parts add up to {round(sum(value), 2)}, not {v}.",
                     quote=promise[0],
+                    expected=_fair_parts(float(v), len(value)) if max(value) - min(value) < 0.011 else "",
                 )
+
+
+def _fair_parts(total: float, parts: int) -> str:
+    """The same split with the odd cents given to the first ones, so that it adds up."""
+    cents, left = divmod(round(total * 100), parts)
+    return repr([(cents + (i < left)) / 100 for i in range(parts)])
 
 
 def _keeps(w: Watch, o: Outcome, promised: str) -> bool:

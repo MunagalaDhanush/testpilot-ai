@@ -40,7 +40,7 @@ export function Fix({ fn, bench, health, context, onClose, onKept }: { fn: Fn; b
     <Code value={source} label={`New version of ${fn.name}`} onChange={(v) => { setSource(v); setResult(null); }} />
     {note && <p className="note">{note} <span className="fine">Suggested by AI. The results below come from running it.</span></p>}
     <div className="row"><button type="button" className="btn solid" disabled={!!busy} onClick={() => void check()}>{busy === 'check' ? 'Running' : 'Run the examples'}</button>{health.ai && wrong.length > 0 && <button type="button" className="btn" disabled={!!busy} onClick={() => void byAi()}><Icon name="spark" />{busy === 'ai' ? 'Writing and testing a fix' : 'Suggest a fix with AI'}</button>}</div>
-    {health.ai && health.free && wrong.length > 0 && <p className="fine">The AI button sends this function and its examples to {health.model}. {FREE_PLAN}</p>}
+    {health.ai && health.free && wrong.length > 0 && <p className="fine">The AI button sends this file and its examples to {health.model}. {FREE_PLAN}</p>}
     <div aria-live="polite">{problem && <p className="alert"><Icon name="warn" />{problem}</p>}
       {result?.rows && (result.rows.length === 0 ? <p>There are no settled examples for this function yet.</p> : <><p className={`verdict ${result.ok ? 'good' : 'bad'}`}><Icon name={result.ok ? 'check' : 'warn'} />{result.ok ? `All ${result.rows.length} examples pass.` : `${failing.length} of ${result.rows.length} examples fail.`}</p>
         {failing.length > 0 && <ul className="fails">{failing.slice(0, 6).map((r) => <li key={r.id}><code>{r.call}</code> gives <code>{r.now.text}</code>, not <code>{r.expected.replace(/^raises /, 'an error: ')}</code></li>)}</ul>}</>)}</div>

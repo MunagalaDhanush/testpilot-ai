@@ -2,17 +2,24 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import os
 from typing import Any, Protocol
 
 import httpx
 
+log = logging.getLogger("testpilot")
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
 class ModelError(Exception):
     """Says what went wrong in words a user can act on."""
+
+    def __init__(self, message: str, again: bool = False) -> None:
+        super().__init__(message)
+        self.again = again  # true when the same request may well work a moment later
 
 
 class Model(Protocol):
@@ -23,6 +30,8 @@ class Model(Protocol):
 
 
 class Gemini:
+    pause = 1.0  # seconds before the second and last try
+
     def __init__(self, key: str, model: str, free: bool, client: httpx.AsyncClient | None = None) -> None:
         self._key, self._model, self.free = key, model, free
         self.name = f"{model} on Google Gemini"
@@ -34,26 +43,37 @@ class Gemini:
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"responseMimeType": "application/json", "responseSchema": shape},
         }
-        client = self._client or httpx.AsyncClient(timeout=45)
+        client = self._client or httpx.AsyncClient(timeout=25)
+        try:
+            try:
+                return await self._once(client, body)
+            except ModelError as e:
+                if not e.again:
+                    raise
+            await asyncio.sleep(self.pause)
+            return await self._once(client, body)
+        finally:
+            if self._client is None:
+                await client.aclose()
+
+    async def _once(self, client: httpx.AsyncClient, body: dict[str, Any]) -> dict[str, Any]:
         try:
             # The key goes in a header, so it never shows up in an address or a log.
             reply = await client.post(
                 URL.format(model=self._model), json=body, headers={"x-goog-api-key": self._key}
             )
         except httpx.HTTPError:
-            raise ModelError("The AI service could not be reached.") from None
-        finally:
-            if self._client is None:
-                await client.aclose()
+            raise ModelError("The AI service could not be reached. Try again in a moment.", True) from None
         if reply.status_code != 200:
-            raise ModelError(_explain(reply.status_code, reply.text))
+            log.warning("Gemini answered with status %s", reply.status_code)
+            raise ModelError(_explain(reply.status_code, reply.text), reply.status_code >= 500)
         try:
             parts = reply.json()["candidates"][0]["content"]["parts"]
             data = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
         except (KeyError, IndexError, TypeError, ValueError):
-            raise ModelError("The AI service did not give a usable answer.") from None
+            raise ModelError("The AI did not give a usable answer. Try again in a moment.", True) from None
         if not isinstance(data, dict):
-            raise ModelError("The AI service did not give a usable answer.")
+            raise ModelError("The AI did not give a usable answer. Try again in a moment.", True)
         return data
 
 
@@ -66,7 +86,9 @@ def _explain(status: int, text: str) -> str:
         return "This AI model is not available any more."
     if status == 429:
         return "The AI limit was reached. Wait a minute and try again."
-    return "The AI service did not give a usable answer."
+    if status >= 500:
+        return "The AI service is busy. Try again in a moment."
+    return "The AI service could not work with this request."
 
 
 def from_environment() -> Gemini | None:
